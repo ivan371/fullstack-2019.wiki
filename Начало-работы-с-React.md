@@ -185,4 +185,17 @@ import image from './image.jpg'
 `yarn add eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin --dev`
 `yarn add prettier eslint-config-prettier eslint-plugin-prettier --dev`
 
-Кофигурация prettier хранится в файле .
+Конфигурация prettier хранится в файле .prettierrc в корне проекта. Рекомендуется использовать единую конфигурацию. Хотя можно сделать и свою. (Например, в указанном ниже конфиге убираются все ;)
+
+```
+{
+  "arrowParens": "always",
+  "semi": false,
+  "bracketSpacing": true,
+  "singleQuote": true,
+  "jsxBracketSameLine": false,
+  "trailingComma": "none",
+  "printWidth": 80
+}
+
+```
