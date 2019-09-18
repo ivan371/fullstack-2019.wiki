@@ -19,7 +19,7 @@
 Переходим в папку с нашим приложением и запускаем его командой `yarn start` или `npm start`
 Страница с сайтом автоматически откроется в браузере
 
-# Начало работы
+# Настройки приложения
 
 Для начала посмотрим что лежит в нашей новой папке. 
 
@@ -106,4 +106,83 @@
 Более-подробно https://www.typescriptlang.org/docs/handbook/tsconfig-json.html
 
 
+# Начало работы с React
 
+Реакт компоненты пишутся либо через классы, либо через функции. Файл с компонентом должен иметь расширение `.tsx`
+
+Пример функционального React-компонента
+
+```
+import React from 'react'
+
+const MyComponent: React.FC = () => {
+   return <div>Первое приложение</div>
+}
+
+export default MyComponent
+```
+
+Функцональный React-компонент на typescript представляет из себя стрелочную функцию. с указанием типа: `React.FC` = `React.FunctionalComponent`. В самом простейшем случае он возвращает просто html-код.
+
+Для того, чтобы его использовать в другом месте, необходимо его импортировать и вставить в код. Например:
+
+```
+import React from 'react'
+import MyComponent from './MyComponent'
+
+const App: React.FC = () => {
+   return <div><MyComponent /></div>
+}
+
+```
+
+# Роутинг в React
+
+Для написания одностраничного приложения на `React`, используется библиотека `react-router-dom`
+Ставим библиотеку: `yarn add react-router-dom` и типы к ней `yarn add @types/react-router-dom --dev`
+
+Основные компоненты, которые используются из `react-router-dom`:
+
+`import { Router, Route, Link } from "react-router-dom";`
+
+`Router` - обертка над компонентами. В нее добавляются роуты
+
+`Route` - компонент для указания пути. Например:
+`<Route path="/users/" component={Users} />`
+указывает на то, что по роуту `/users` откроется компонент `Users`.
+Но кроме того, по роуту `/users/users` тоже откроет тоже компонент `Users`.  Для того, чтобы это предотвратить, необходимо добавить роуту параметр `exact`:  
+
+`<Route exact path="/users/" component={Users} />`
+
+`Link` - компонент-ссылка, который оборачивает другой реакт-компонент, при клике на который мы переходим на другой клиентский урл. ссылка задается параметром `to`. Например:
+
+`<Link to="/users">Список пользователей</Link>`
+
+# Импорт стилей и картинок
+
+Для импорта стилей в React, достаточно просто его импортировать:
+
+```import './styles.css'``` 
+
+Не забываем, что css-классы в React называются className
+
+Для импорта картинок, импортируется их название и вставляется в jsx-элемент через фигурные скобки:
+
+```
+import image from './image.jpg'
+...
+<div>
+<img src={image}/>
+</div>
+```
+
+# Prettier
+
+Для поддержания единого codeStyle рекомендуется использовать библиотеку prettier. Которая автоматически форматирует код.
+
+Для ее установки достаточно его установить:
+
+`yarn add eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin --dev`
+`yarn add prettier eslint-config-prettier eslint-plugin-prettier --dev`
+
+Кофигурация prettier хранится в файле .
